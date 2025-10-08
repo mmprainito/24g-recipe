@@ -1,0 +1,302 @@
+@import url('https://assets.24g.com/public/2022-frontend-test-project/fonts.css');
+
+/*GLOBAL!*/
+:root {
+  --50-black: #00000080;
+  --24g-midnight-grey: #393C3E;
+  --black: #000000;
+  --white: #FFFFFF;
+  --24g-orange: #FAA61A;
+
+  --font-writable: 'Writable Story';
+  --font-brandon: 'Brandon Grotesque';
+
+  --font-size-16: 16px;
+  --font-size-20: 20px;
+  --font-size-60: 60px;
+  --font-size-70: 70px;
+
+  --line-23: 23px;
+  --line-28: 28px;
+  --line-30: 30px;
+  --line-80: 80px;
+  --line-100: 100px;
+
+  --space-0: 0px;
+  --space-1-05: 1.05px;
+  --space-1-6: 1.6px;
+  --transition-speed: 0.3s;
+}
+
+/* TYPOGRAPHY! */
+.headers {
+  font-family: var(--font-writable);
+  font-weight: normal;
+  font-size: var(--font-size-70);
+  line-height: var(--line-100);
+  color: var(--white);
+  text-align: center;
+}
+
+.mobile-header {
+  font-family: var(--font-writable);
+  font-weight: normal;
+  font-size: var(--font-size-60);
+  line-height: var(--line-80);
+  color: var(--white);
+  text-align: center;
+}
+
+.subline {
+  font-family: var(--font-brandon);
+  font-weight: 500;
+  font-size: var(--font-size-16);
+  line-height: var(--line-23);
+  letter-spacing: var(--space-1-6);
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.subheaders {
+  font-family: var(--font-brandon);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: var(--line-30);
+  letter-spacing: var(--space-1-05);
+  color: var(--white);
+}
+
+.body-copy-large {
+  font-family: var(--font-brandon);
+  font-weight: 400;
+  font-size: var(--font-size-20);
+  line-height: var(--line-28);
+  color: var(--white);
+  text-align: center;
+}
+
+.body-copy-small {
+  font-family: var(--font-brandon);
+  font-weight: 400;
+  font-size: var(--font-size-16);
+  line-height: var(--line-28);
+  color: var(--white);
+}
+
+/* LAYOUT! */
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-grey);
+  color: var(--white);
+  font-family: var(--font-brandon);
+  overflow-x: hidden;
+}
+
+#app {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg-grey);
+  overflow-x: hidden;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: -1;
+}
+
+.desktop .background {
+  background-image: url('https://assets.24g.com/public/2022-frontend-test-project/bg_desktop.png');
+}
+.tablet .background {
+  background-image: url('https://assets.24g.com/public/2022-frontend-test-project/bg_tablet.png');
+}
+.mobile .background {
+  background-image: url('https://assets.24g.com/public/2022-frontend-test-project/bg_mobile.png');
+}
+
+.header {
+  text-align: center;
+  padding-top: 80px;
+  padding-bottom: 40px;
+  position: relative;
+}
+
+.logo {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  width: 120px;
+}
+
+.intro-text {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.drinks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  width: 90%;
+  margin: 80px auto;
+  justify-items: center;
+}
+
+
+.drink-card {
+  text-align: center;
+  cursor: pointer;
+  perspective: 1000px;
+  position: relative;
+  width: 250px;
+  height: 350px; /* FIXED height to prevent overlap */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  will-change: transform;
+}
+
+.drink-card:hover {
+  /* transform: translateY(-8px); */
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+.drink-card img.drink-image {
+  width: 100%;
+  border-radius: 12px;
+  transition: opacity var(--transition-speed) ease;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%; /* Fill the parent */
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+  transform: translateZ(0);
+}
+
+.card-inner.is-hovered {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  width: 100%;
+  height: 100%; /* fill card */
+  border-radius: 12px;
+  backface-visibility: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.card-front {
+  z-index: 2;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  z-index: 1;
+}
+
+.drink-card h2 {
+  margin-top: 12px;
+  font-size: 21px;
+  color: var(--white);
+  transition: transform 0.3s ease;
+}
+
+.drink-card:hover h2 {
+  transform: translateY(-8px);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--50-black);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  animation: fadeIn 0.4s ease;
+}
+
+.modal {
+  background: var(--24g-midnight-grey);
+  padding: 32px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  color: var(--white);
+  overflow-y: auto;
+  max-height: 80vh;
+  position: relative;
+}
+
+.modal .close {
+  background: none;
+  border: none;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  cursor: pointer;
+}
+
+.modal .close img {
+  width: 24px;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.4s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.card-flip-enter-active,
+.card-flip-leave-active {
+  transition: opacity 0.4s ease;
+}
+
+.card-flip-enter-from,
+.card-flip-leave-to {
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 1200px) {
+  .headers {
+    font-size: var(--font-size-60);
+    line-height: var(--line-80);
+  }
+}
+
+@media (max-width: 768px) {
+  .logo {
+    width: 90px;
+    top: 20px;
+    left: 20px;
+  }
+
+  .drinks-grid {
+    width: 95%;
+    margin: 60px auto;
+  }
+
+  .modal {
+    padding: 24px;
+  }
+}
