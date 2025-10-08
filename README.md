@@ -10,6 +10,11 @@
    git clone https://https://github.com/mmprainito/24g-recipe.git
    cd 24g-recipe
    npm install
+   cd backend
+   npm init -y
+   node seed.js
+   node server.js
+   *New terminal*
    npm run dev
 
 ## Lessons Learned
